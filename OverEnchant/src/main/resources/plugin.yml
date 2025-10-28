@@ -1,0 +1,23 @@
+name: OverEnchant
+main: cdab.overenchant.OverEnchantPlugin
+version: 1.0.0
+api-version: '1.21'
+load: POSTWORLD
+authors: [ "MC Plugin Pro" ]
+description: Over-Enchant system with GUI, boosters and restore token.
+
+commands:
+  강화:
+    description: 강화 GUI를 엽니다.
+    usage: /강화
+    permission: overenchant.use
+  강화지급:
+    description: 설정된 강화 아이템을 지급합니다.
+    usage: /강화지급 <플레이어> <아이템ID> <수량>
+    permission: overenchant.admin
+
+permissions:
+  overenchant.use:
+    default: true
+  overenchant.admin:
+    default: op

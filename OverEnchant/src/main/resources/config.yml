@@ -1,0 +1,105 @@
+# ======================================
+#  ⚙️ OverEnchant v2.0 Configuration
+#  (Purpur 1.21.4 기준 최신 호환)
+# ======================================
+
+theme:
+  title: "§b§l✦ 강화 시스템 ✦"
+  accent: "§3"
+  background-item: CYAN_STAINED_GLASS_PANE
+
+  # 파티클/사운드 설정
+  success-particle: FIREWORKS_SPARK
+  fail-particle: DUST     # ✅ REDSTONE → DUST 로 변경 (1.21.4 호환)
+  success-sound: UI_TOAST_CHALLENGE_COMPLETE
+  fail-sound: BLOCK_ANVIL_LAND
+
+# ================================
+# ✦ 인첸트별 최대 강화 단계 설정
+# ================================
+max-levels:
+  DIG_SPEED: 5                   # Efficiency
+  DAMAGE_ALL: 3                  # Sharpness
+  PROTECTION_ENVIRONMENTAL: 2    # Protection
+  LOOT_BONUS_BLOCKS: 2           # Fortune
+  DURABILITY: 3                  # Unbreaking
+  THORNS: 1
+  POWER: 2
+  PUNCH: 1
+
+# ==================================
+# ✦ 기본 강화 확률 및 상한치 설정
+# ==================================
+base-success:
+  # 강화 단계별 기본 성공 확률 (%)
+  # 첫 번째 시도(1단계)부터 순서대로 사용
+  1: 80
+  2: 70
+  3: 60
+  4: 50
+  5: 40
+  6: 30
+  7: 20
+  8: 15
+  9: 10
+  10: 5
+
+chance-cap: 95   # ✅ 부스터 포함 최대 확률 상한 (%)
+
+# ==================================
+# ✦ 강화 부스터 아이템 설정
+# ==================================
+boosters:
+  paper:
+    material: PAPER
+    name: "§b§l강화 부스터 (하급)"
+    lore:
+      - "§7강화 확률을 소폭 증가시킵니다."
+      - "§8확률 보정: +5%"
+    bonus: 5
+
+  book:
+    material: BOOK
+    name: "§3§l강화 부스터 (중급)"
+    lore:
+      - "§7강화 확률을 중간 정도로 증가시킵니다."
+      - "§8확률 보정: +10%"
+    bonus: 10
+
+  enchanted_book:
+    material: ENCHANTED_BOOK
+    name: "§9§l강화 부스터 (상급)"
+    lore:
+      - "§7강화 확률을 대폭 증가시킵니다."
+      - "§8확률 보정: +15%"
+    bonus: 15
+
+# ==================================
+# ✦ 복구권 (Restore Token) 설정
+# ==================================
+recovery:
+  material: BOOK
+  name: "§b§l강화 복구권"
+  lore:
+    - "§7강화 실패 시 아이템을 복구합니다."
+    - "§8복구 단계는 확률에 따라 다릅니다."
+  persistent-key: "restore_token"
+
+  # ✅ 복구 단계별 확률 테이블 (복구 실패 없음)
+  chance:
+    1: 50    # 50% 확률로 1단계 복구
+    2: 30    # 30% 확률로 2단계 복구
+    3: 15    # 15% 확률로 3단계 복구
+    4: 5     # 5% 확률로 4단계 복구
+
+# ==================================
+# ✦ GUI 구조 설정
+# ==================================
+gui:
+  main:
+    rows: 5
+    tool-slot: 22                 # 강화할 도구 슬롯
+    try-button-slot: 31           # 강화 시도 버튼
+    cancel-button-slot: 27        # 취소 버튼
+    chance-display-slot: 13       # 확률 표시 아이템
+    booster-slots: [29, 30, 32]   # 부스터 슬롯

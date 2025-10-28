@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'cdab.overenchant'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    // ✅ Paper 팀의 최신 Maven 저장소 (2025년 기준)
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    // ✅ Purpur 1.21.4 서버 호환
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveBaseName.set('OverEnchant')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
